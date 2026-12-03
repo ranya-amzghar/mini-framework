@@ -5,14 +5,12 @@ require_once dirname(__DIR__) . '/models/Section.php';
 
 class SectionService extends BaseService{
     private Section $model;
-
     public function __construct(){
         $this->model = new Section();
     }
     // SHOW SECTIONS
     public function listerSections(): array{
         try {
-
             $sections = $this->model->getSections();
             $result = [];
             foreach ($sections as $section) {
@@ -25,7 +23,6 @@ class SectionService extends BaseService{
                 ];
             }
             return $result;
-
         } catch (Throwable $e) {
             throw new Exception(
                 "Service : Erreur lors de l'affichage des sections",
@@ -34,7 +31,6 @@ class SectionService extends BaseService{
             );
         }
     }
-
     // ADD SECTION
     public function ajouterSection(array $input): array{
         try {
@@ -44,26 +40,13 @@ class SectionService extends BaseService{
             $couleur = trim($input['couleur'] ?? '');
             $icone = trim($input['icone'] ?? '');
             // CHECK REQUIRED FIELDS
-            if (
-                $nom === '' ||
-                $description === '' ||
-                $couleur === '' ||
-                $icone === ''
-            ) {
-                throw new InvalidArgumentException(
-                    "Tous les champs sont obligatoires"
-                );
+            if ($nom === '' ||$description === '' ||$couleur === '' ||$icone === '') {
+                throw new InvalidArgumentException("Tous les champs sont obligatoires");
             }
             // VALIDATE NAME
             $this->validateNomLength($nom);
             // CREATE SECTION OBJECT
-            $this->model = new Section(
-                null,
-                $nom,
-                $description,
-                $couleur,
-                $icone
-            );
+            $this->model = new Section(null,$nom,$description,$couleur,$icone);
             // INSERT INTO DATABASE
             $result = $this->model->addSection([
                 'nom' => $this->model->getNom(),
