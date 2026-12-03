@@ -12,7 +12,19 @@ class SectionService extends BaseService{
     // SHOW SECTIONS
     public function listerSections(): array{
         try {
-            return $this->model->getSections();
+
+            $sections = $this->model->getSections();
+            $result = [];
+            foreach ($sections as $section) {
+                $result[] = [
+                    'id' => $section['id'],
+                    'nom' => $section['nom'],
+                    'description' => $section['description'],
+                    'couleur' => $section['couleur'],
+                    'icone' => $section['icone']
+                ];
+            }
+            return $result;
 
         } catch (Throwable $e) {
             throw new Exception(
