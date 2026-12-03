@@ -55,10 +55,7 @@ class SectionService extends BaseService{
                 'icone' => $this->model->getIcone()
             ]);
             if (!$result) {
-
-                throw new Exception(
-                    "Impossible d'ajouter la section"
-                );
+                throw new Exception("Impossible d'ajouter la section");
             }
             return [
                 'success' => true,
@@ -67,11 +64,7 @@ class SectionService extends BaseService{
         } catch (InvalidArgumentException $e) {
             throw $e;
         } catch (Throwable $e) {
-            throw new Exception(
-                "Service : Erreur lors de l'ajout de la section",
-                0,
-                $e
-            );
+            throw new Exception("Service : Erreur lors de l'ajout de la section",0,$e);
         }
     }
 }
