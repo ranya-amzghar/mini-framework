@@ -1,48 +1,35 @@
+
 <?php
 
 require_once dirname(__DIR__) . '/services/SectionService.php';
 
-class SectionController{
-    private SectionService $service;
+class SectionController {
 
-    public function __construct(){
+    private $service;
+
+    public function __construct() {
         $this->service = new SectionService();
     }
-    public function handleRequest(): void{
-        header('Content-Type: application/json; charset=utf-8');
+
+    public function handleRequest() {
+
+        header('Content-Type: application/json');
+
         try {
-            // GET: DISPLAY SECTIONS
+
             if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-                $sections = $this->service->listerSections();
-                http_response_code(200);
-                echo json_encode($sections);
-                return;
+                echo json_encode($this->service->listerSections());
             }
-            // POST: ADD SECTION
-            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                $input = json_decode(file_get_contents('php://input'),true);
-                if (!is_array($input)){
-                    throw new InvalidArgumentException("Données JSON invalides");
-                }
-                $result = $this->service->ajouterSection($input);
-                http_response_code(201);
-                echo json_encode($result);
-                return;
+
+            elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $data = json_decode(file_get_contents('php://input'), true);
+                echo json_encode($this->service->ajouterSection($data));
             }
-            // OTHER METHODS
-            http_response_code(405);
-            echo json_encode([
-                'success' => false,
-                'message' => 'Méthode non autorisée'
-            ]);
-        } catch (InvalidArgumentException $e) {
-            http_response_code(400);
-            echo json_encode([
-                'success' => false,
-                'message' => $e->getMessage()
-            ]);
+
         } catch (Throwable $e) {
-            http_response_code(500);
+
+            http_response_code(400);
+
             echo json_encode([
                 'success' => false,
                 'message' => $e->getMessage()
